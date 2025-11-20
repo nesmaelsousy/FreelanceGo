@@ -7,9 +7,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.rtl.min.css">
-   <link href="../css/app.css" rel="stylesheet">
-    <link href="../css/pages.css" rel="stylesheet">
-    <link href="../css/responsive.css" rel="stylesheet">
+ <link href="{{ asset('web/css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('web/css/pages.css') }}" rel="stylesheet">
+    <link href="{{ asset('web/css/responsive.css') }}" rel="stylesheet">
 </head>
 <body>
     <nav class="navbar">
@@ -43,12 +43,15 @@
                 <p>من فضلك أدخل كلمة مرور جديدة لحسابك. تأكد من أنها آمنة وسهلة التذكر</p>
             </div>
             
-            <form id="resetForm" class="reset-form">
+            <form id="resetForm" class="reset-form" action="{{ route($guard.'.Reset-password.submit') }}" method="POST">
+                @csrf
+                  <input type="hidden" name="email" value="{{ $email }}">
+                  <input type="hidden" name="token" value="{{ $token }}">
                 <div class="form-group">
                     <label for="password"><i class="fas fa-lock"></i> كلمة المرور الجديدة</label>
                     <div class="input-with-icon">
                         <i class="fas fa-lock"></i>
-                        <input type="password" id="password" class="form-control" placeholder="أدخل كلمة مرور جديدة" required>
+                        <x-form.input type="password" name="password" placeholder="أدخل كلمة مرور الجديدة" />
                         <span class="password-toggle" id="passwordToggle">
                             <i class="fas fa-eye"></i>
                         </span>
@@ -68,12 +71,12 @@
                         </ul>
                     </div>
                 </div>
-                
+               {{-- password confirmation --}}
                 <div class="form-group">
                     <label for="confirmPassword"><i class="fas fa-lock"></i> تأكيد كلمة المرور</label>
                     <div class="input-with-icon">
                         <i class="fas fa-lock"></i>
-                        <input type="password" id="confirmPassword" class="form-control" placeholder="أعد إدخال كلمة المرور الجديدة" required>
+                        <x-form.input type="password" name="password_confirmation" placeholder="أعد إدخال كلمة المرور الجديدة" required/>
                         <span class="password-toggle" id="confirmPasswordToggle">
                             <i class="fas fa-eye"></i>
                         </span>
@@ -145,6 +148,6 @@
     </footer>
         <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../js/app.js"></script>
+    <script src="{{ asset('web/js/app.js') }}."></script>
 </body>
 </html>

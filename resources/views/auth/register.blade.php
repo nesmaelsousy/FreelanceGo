@@ -1,4 +1,4 @@
-<x-guest-layout title="انشاء حساب جديد ">
+<x-guest-layout >
     <section class="register-section">
         <div class="register-container">
             <div class="register-form-container">

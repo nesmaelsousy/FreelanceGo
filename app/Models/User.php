@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use App\Notifications\ForgetPassword;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -42,4 +43,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+     public function sendPasswordResetNotification($token)
+      {
+            $this->notify(new ForgetPassword($token,'user'));
+      }
 }

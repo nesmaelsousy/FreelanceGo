@@ -1,10 +1,10 @@
-<x-gust-layout>
+<x-guest-layout >
+    {{-- :guard="$guard" --}}
  <section class="confirmation-section">
         <div class="confirmation-container">
             <div class="confirmation-icon">
                 <i class="fas fa-paper-plane"></i>
-            </div>
-            
+            </div>          
             <div class="confirmation-header">
                 <h1>تم إرسال رابط التحقق</h1>
             </div>
@@ -14,16 +14,16 @@
                 <p>إذا لم تجد البريد الإلكتروني، يرجى التحقق من مجلد الرسائل غير المرغوب فيها (Spam) أو إعادة إرسال الرابط.</p>
             </div>
             
-            <button class="btn-home">
+            <a class="btn-home" href="{{ route("$guard.dashboard") }}">
                 <i class="fas fa-home"></i> العودة إلى الصفحة الرئيسية
-            </button>
+            </ش>
             
             <div class="resend-link">
                 لم تصلك الرسالة؟ <a href="#">إعادة إرسال رابط التحقق</a>
             </div>
         </div>
     </section>
-</x-gust-layout>
+</x-guest-layout>
     
     
  

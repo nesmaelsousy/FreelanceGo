@@ -9,6 +9,8 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Nette\Utils\Random;
 use Illuminate\Support\Facades\Hash;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class DatabaseSeeder extends Seeder
@@ -65,6 +67,23 @@ $skills = [
             'name_skill' => $skill,
             ]);
         }
-         
+        /* user : view , store , update , delete */
+        /**create perm */
+        Permission::create(['name'=>'users.view','guard_name'=>'admin','description'=>'anything']);
+        Permission::create(['name'=>'users.store','guard_name'=>'admin','description'=>'anything']);
+        Permission::create(['name'=>'users.update','guard_name'=>'admin','description'=>'anything']);
+        Permission::create(['name'=>'users.delete','guard_name'=>'admin','description'=>'anything']);
+        /** انشاء create role */
+       $super = Role::create(['name'=>'super','guard_name'=>'admin']);
+       $viewer = Role::create(['name'=>'viewer','guard_name'=>'admin']);
+       $editor = Role::create(['name'=>'editor','guard_name'=>'admin']);
+       /**give perm to role */
+       $super->givePermissionTo(permission::all());
+       $viewer->givePermissionTo(['users.view']);
+       $editor->givePermissionTo(['users.view','users.store','users.delete']);
+       /**give per to user */
+       $user = Admin::find(1);
+       $user->syncRoles('editor');
+
     }
 }

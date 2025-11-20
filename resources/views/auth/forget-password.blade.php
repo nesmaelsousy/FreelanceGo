@@ -43,12 +43,14 @@
                 <p>أدخل بريدك الإلكتروني المسجل وسنرسل لك رابطًا لاستعادة كلمة المرور الخاصة بك</p>
             </div>
             
-            <form class="reset-form">
+            <form class="reset-form" action="{{ route($guard.'.forgetPassword.submit') }}" method="POST">
+                @csrf
                 <div class="form-group">
-                    <label for="email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <label for="email">
+                        <i class="fas fa-envelope"></i> البريد الإلكتروني</label>
                     <div class="input-with-icon">
                         <i class="fas fa-envelope"></i>
-                        <input type="email" id="email" class="form-control" placeholder="ادخل بريدك الإلكتروني" required>
+                        <input type="email" name="email" id="email" class="form-control" placeholder="ادخل بريدك الإلكتروني" required>
                     </div>
                 </div>
                 
@@ -66,8 +68,8 @@
             </form>
             
             <div class="links-container">
-                <a href="login.html"><i class="fas fa-arrow-left"></i> العودة لتسجيل الدخول</a>
-                <a href="register.html"><i class="fas fa-user-plus"></i> إنشاء حساب جديد</a>
+                <a href="{{ route($guard.'.login') }}"><i class="fas fa-arrow-left"></i> العودة لتسجيل الدخول</a>
+                <a href="{{ route($guard.'.register') }}"><i class="fas fa-user-plus"></i> إنشاء حساب جديد</a>
             </div>
         </div>
     </section>

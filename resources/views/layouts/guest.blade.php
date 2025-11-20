@@ -1,10 +1,9 @@
-@props(['title'])
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title > {{ $title }} - {{ config('app.name') }} </title>
+    <title >- {{ config('app.name') }} </title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.rtl.min.css">
@@ -29,9 +28,10 @@
                     <li><a href="contact.html"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
                 </ul>
             </div>
-            
+             
             <div class="navbar-actions">
-                <a href="" class="btn-apply"><i class="fas fa-user-plus"></i> إنشاء حساب</a>
+             <a href="{{ route('web.register') }}" class="btn-apply">
+              <i class="fas fa-user-plus"></i> إنشاء حساب</a>
             </div>
         </div>
     </nav>

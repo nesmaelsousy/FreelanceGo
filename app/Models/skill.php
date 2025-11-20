@@ -10,8 +10,8 @@ class skill extends Model
     /** @use HasFactory<\Database\Factories\SkillFactory> */
     use HasFactory;
     protected $guarded = [];
-    public  function freelances()
+    public  function freelancers()
     {
-        return $this->belongsToMany(freelancer::class,'freelancer_skill');
+    return $this->belongsToMany(Freelancer::class, 'freelancer_skill', 'skill_id', 'freelancer_id');
     }
 }

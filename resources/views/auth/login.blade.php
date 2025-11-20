@@ -1,4 +1,4 @@
-<x-guest-layout title="تسجيل الدخول ">
+<x-guest-layout >
      <section class="login-section">
         <div class="login-container">
             <div class="login-illustration">
@@ -36,7 +36,7 @@
                             <input type="checkbox" id="remember">
                             <label for="remember">تذكرني</label>
                         </div>
-                        <a href="forgot-password.html" class="forgot-password">هل نسيت كلمة المرور؟</a>
+                        <a href="{{ route($guard.'.forget') }}" class="forgot-password">هل نسيت كلمة المرور؟</a>
                     </div>
                     
                     <button type="submit" class="btn-login">
