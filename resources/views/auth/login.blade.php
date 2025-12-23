@@ -1,4 +1,26 @@
-<x-guest-layout >
+@extends('auth.include.guest',['title'=>'تسجيل الدخول '])
+@section('content')
+
+  @if ($errors->any())
+        <div class="alert alert-danger" role="alert">
+                <ul class="list-unstyled">
+                              @foreach ($errors->all() as $error)
+                                  <li>{{ $error }}</li>
+                              @endforeach
+                            </ul>
+                        </div>
+                        @if(session('error'))
+    <div class="alert alert-danger" role="alert">
+        {{ session('error') }}
+    </div>
+@endif
+
+@if(session('success'))
+    <div class="alert alert-success" role="alert">
+        {{ session('success') }}
+    </div>
+@endif
+                    @endif
      <section class="login-section">
         <div class="login-container">
             <div class="login-illustration">
@@ -33,7 +55,7 @@
                     
                     <div class="remember-forgot">
                         <div class="remember-me">
-                            <input type="checkbox" id="remember">
+                            <input type="checkbox" id="remember" name="remember">
                             <label for="remember">تذكرني</label>
                         </div>
                         <a href="{{ route($guard.'.forget') }}" class="forgot-password">هل نسيت كلمة المرور؟</a>
@@ -66,5 +88,4 @@
             </div>
         </div>
     </section>
-</x-guest-layout>
- 
+@endsection 

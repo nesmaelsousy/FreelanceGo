@@ -12,9 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('skills', function (Blueprint $table) {
-            $table->id();
-            $table->string('slug')->unique();
+           $table->ulid('id')->primary();
             $table->string('name_skill') ;
+            $table->string('description')->nullable();
+            $table->boolean('star')->default(0);
+            $table->string('icon')->nullable();
             $table->timestamps();
         });
     }

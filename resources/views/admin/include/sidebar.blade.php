@@ -20,42 +20,42 @@
                     <div class="menu-title">ادارة مستخدمين المنصة </div>
                 </a>
                 <ul>
-                    <li> <a href="{{ route('admin.show-TableUser') }}"><i class="bi bi-circle"></i>العملاء</a>
+                    <li> <a href="{{ route('admin.user.index') }}"><i class="bi bi-circle"></i>العملاء</a>
                     </li>
-                    <li> <a href="{{ route('admin.show-TableFreelance') }}"><i class="bi bi-circle"></i>المستقلون </a>
+                    <li> <a href="{{ route('admin.freelancer.index') }}"><i class="bi bi-circle"></i>المستقلون </a>
                     </li>
                 </ul>
             </li>
-            <li class="menu-label"> المسؤولون   </li>
+            <li class="menu-label"> المسؤولون </li>
             <li>
                 <a href="javascript:;" class="has-arrow">
                     <div class="parent-icon ms-2"><i class="bi bi-people-fill"></i>
                     </div>
-                    <div class="menu-title"> ادارة مسؤولون المنصة  </div>
+                    <div class="menu-title"> ادارة مسؤولون المنصة </div>
                 </a>
                 <ul>
-                <li> <a href="#"><i class="bi bi-circle">
-                    </i>المسؤولون  </a>
+                    <li> <a href="#"><i class="bi bi-circle">
+                            </i>المسؤولون </a>
                     </li>
                     <li> <a href="#">
-                        <i class="bi bi-circle"></i>المستقلون  </a>
+                            <i class="bi bi-circle"></i>المستقلون </a>
                     </li>
-                   
+
                 </ul>
             </li>
-             <li class="menu-label">الاعدادات </li>
+            <li class="menu-label">الاعدادات </li>
             <li>
                 <a href="javascript:;" class="has-arrow">
                     <div class="parent-icon ms-2"><i class="bi bi-people-fill"></i>
                     </div>
-                    <div class="menu-title"> ادارة الصاحيات والادوار  </div>
+                    <div class="menu-title"> ادارة الصاحيات والادوار </div>
                 </a>
                 <ul>
-                <li> <a href="{{ route('admin.role.index') }}"><i class="bi bi-circle">
-                    </i>الادوار </a>
+                    <li> <a href="{{ route('admin.role.index') }}"><i class="bi bi-circle">
+                            </i>الادوار </a>
                     </li>
                     <li> <a href="{{ route('admin.permission.index') }}">
-                        <i class="bi bi-circle"></i>الصلاحيات </a>
+                            <i class="bi bi-circle"></i>الصلاحيات </a>
                     </li>
                     <li> <a href="app-file-manager.html"><i class="bi bi-circle"></i>File Manager</a>
                     </li>
@@ -78,7 +78,8 @@
                     <li> <a href="widgets-static-widgets.html"><i class="bi bi-circle"></i> ادارة الصلاحيات </a>
                     </li>
                     <li class=" bg-danger">
-                        <a onclick="event.preventDefault();
+                        <a
+                            onclick="event.preventDefault();
                                document.querySelector('#logout-form').submit()">
                             <i class="bi bi-box-arrow-right"></i>تسجيل الخروج </a>
                     </li>

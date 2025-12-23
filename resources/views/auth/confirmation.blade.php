@@ -1,4 +1,5 @@
-<x-guest-layout >
+@extends('auth.include.guest',['title'=>'تحقق من بريدك'])
+@section('content')
     {{-- :guard="$guard" --}}
  <section class="confirmation-section">
         <div class="confirmation-container">
@@ -14,16 +15,16 @@
                 <p>إذا لم تجد البريد الإلكتروني، يرجى التحقق من مجلد الرسائل غير المرغوب فيها (Spam) أو إعادة إرسال الرابط.</p>
             </div>
             
-            <a class="btn-home" href="{{ route("$guard.dashboard") }}">
+            <a class="btn-home" href="{{ route($guard.'.login') }}">
                 <i class="fas fa-home"></i> العودة إلى الصفحة الرئيسية
             </ش>
             
             <div class="resend-link">
-                لم تصلك الرسالة؟ <a href="#">إعادة إرسال رابط التحقق</a>
+                لم تصلك الرسالة؟ <a href="{{ route('conf') }}">إعادة إرسال رابط التحقق</a>
             </div>
         </div>
     </section>
-</x-guest-layout>
+@endsection
     
     
  

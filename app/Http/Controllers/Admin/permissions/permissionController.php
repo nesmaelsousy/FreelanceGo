@@ -15,21 +15,24 @@ class permissionController extends Controller
      */
     public function index(Request $request)
     {
+        //search 
         $permissions = Permission::when($request->globalSearch, function (Builder $query) use ($request) {
-            $query->where('name', 'like', '%', $request->globalSearch . '%');
-        })->paginate(3);
+            $query->where('name', 'like', '%'. $request->globalSearch . '%');
+        })->paginate(10);
 
         $models =config('app.models');
         $guards =config('app.guards');
         return view('admin.permission.permissionIndex', compact('models',
          'guards', 'permissions'));
     }
+    
     public function create(){
-        $perm = new Permission();
+        $permission = new Permission();
         $models =config('app.models');
         $guards =config('app.guards');
-        return view('admin.permission.add', compact('models','guards','perm'));
+        return view('admin.permission.add',compact('models','guards','permission'));
     }
+
     public function store(PermissionsRequest $request)
     {
          //انشاء بيرمشن
@@ -38,7 +41,7 @@ class permissionController extends Controller
             'name' => $permName,
             'guard_name' => $request->guard,
             'description'=>$request->description
-
+            
         ]);
         return redirect()->route('admin.permission.index');
     }
@@ -59,8 +62,7 @@ class permissionController extends Controller
     {     
         $models =config('app.models');
         $guards =config('app.guards');
-        return view('admin.permission.edit',compact(
-            'models','guards','permission'));
+        return view('admin.permission.edit',compact( 'models','guards','permission'));
     }
 
     /**
@@ -69,11 +71,12 @@ class permissionController extends Controller
     public function update( PermissionsRequest $request ,Permission $permission)
     {
          $permName = strtolower(class_basename($request->model) . '.' . $request->name);
-        $permission->update([
+         $permission->update([
          'name' => $permName,
           'guard_name' => $request->guard,
           'description'=>$request->description
         ]);
+        return redirect()->route('admin.permission.index');
     }
 
     /**

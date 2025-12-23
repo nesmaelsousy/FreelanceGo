@@ -1,10 +1,20 @@
-<x-guest-layout >
+@extends('auth.include.guest', ['title' => ' تسجيل '])
+@section('content')
     <section class="register-section">
         <div class="register-container">
             <div class="register-form-container">
                 <div class="register-header">
                     <h1>إنشاء حساب جديد</h1>
                     <p>املأ البيانات التالية لإنشاء حسابك</p>
+                     @if ($errors->any())
+                        <div class="alert alert-danger" role="alert">
+                            <ul class="list-unstyled">
+                              @foreach ($errors->all() as $error)
+                                  <li>{{ $error }}</li>
+                              @endforeach
+                            </ul>
+                        </div>
+                    @endif
                 </div>
 
                 <!-- Progress Bar -->
@@ -100,7 +110,6 @@
 
                         <!-- Step 3: Professional Information -->
                         <div class="form-step" id="step3">
-
                             @if ($guard == 'freelancer')
                                 <div class="form-group">
                                     <h3><i class="fas fa-tags"></i> اختر مجالات تخصصك</h3>
@@ -158,6 +167,7 @@
                             </div>
                             @if ($guard == 'freelancer')
                                 <div class="form-group">
+                                    
                                     <label for="experience"><i class="fas fa-chart-line"></i> سنوات الخبرة</label>
                                     <select id="experience" name="experience" class="form-control">
                                         <option value="">اختر عدد سنوات الخبرة</option>
@@ -168,7 +178,7 @@
                                     </select>
                                 </div>
                             @endif
-
+                            
                         </div>
 
                         <!-- Step 4: Identity Verification -->
@@ -240,4 +250,4 @@
             </div>
         </div>
     </section>
-</x-guest-layout>
+@endsection

@@ -4,8 +4,9 @@
    'oldVal'=>'',
    'type'=>'text'
    ]) 
+   
    @if($label)
-       <label for="name" class="from-label">{{ $label }}</label>
+       <label for="name" class="form-label">{{ $label }}</label>
 
    @endif
         <input class="form-control mt-1 @error($name)

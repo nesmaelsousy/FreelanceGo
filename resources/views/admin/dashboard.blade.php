@@ -16,10 +16,13 @@
     <link href="{{ asset('admin_assets_rtl/css/style.css') }}" rel="stylesheet" />
     <link href="{{ asset('admin_assets_rtl/css/icons.css') }}" rel="stylesheet">
     {{-- داتا تيبل
-    <link href="https://cdn.datatables.net/2.3.5/css/dataTables.dataTables.css" rel="stylesheet"> --}}
+                    --}}
+
+    <link href="https://cdn.datatables.net/2.3.5/css/dataTables.dataTables.css" rel="stylesheet">
     {{-- ---------- --}}
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <!-- loader-->
     <link href="{{ asset('admin_assets_rtl/css/pace.min.css') }}" rel="stylesheet" />
     <!--Theme Styles-->
@@ -75,13 +78,15 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="{{ asset('assets/js/metisMenu.min.js') }}"></script> <!-- إذا كنت تحتاجه -->
     <script src="{{ asset('assets/js/perfect-scrollbar.min.js') }}"></script>
-     {{-- هاد مهم لاضافة البيانات على الجدول  --}}
-    {{-- <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
-    <script src="https://cdn.datatables.net/2.3.5/js/dataTables.js"></script> --}}
+    {{-- هاد مهم لاضافة البيانات على الجدول  --}}
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://cdn.datatables.net/2.3.5/js/dataTables.js"></script>
     {{-- -------------------------------------------------------------------- --}}
     <script>
         new PerfectScrollbar(".best-product")
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     @yield('js')
 
 </body>

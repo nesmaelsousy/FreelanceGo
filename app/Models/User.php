@@ -7,20 +7,22 @@ namespace App\Models;
 use App\Notifications\ForgetPassword;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasUlids;
+
 
     /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
      */
-  protected $guarded=[];
-     
+    protected $guarded = [];
+
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -43,8 +45,18 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-     public function sendPasswordResetNotification($token)
-      {
-            $this->notify(new ForgetPassword($token,'user'));
-      }
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new ForgetPassword($token, 'user'));
+    }
+    //relation between project and user (many to one )
+    public function projects()
+    {
+        return $this->hasMany(project::class);
+    }
+    // relation image && user 
+    public function image()
+    {
+        return $this->morphOne(Image::class, 'imageable');
+    }
 }

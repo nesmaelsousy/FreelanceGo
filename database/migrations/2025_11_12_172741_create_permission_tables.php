@@ -49,7 +49,8 @@ return new class extends Migration
 
         // الربط بين الموديل والصلاحيات
         Schema::create($tableNames['model_has_permissions'], static function (Blueprint $table) use ($tableNames, $columnNames, $pivotPermission, $teams) {
-            $table->unsignedBigInteger($pivotPermission);
+            // 26 / char  بنحط  unsignedBigInteger بدل 
+            $table->char($pivotPermission,26);
             $table->string('model_type', 125);
             $table->unsignedBigInteger($columnNames['model_morph_key']);
             $table->index([$columnNames['model_morph_key'], 'model_type'], 'model_has_permissions_model_id_model_type_index');
@@ -71,7 +72,8 @@ return new class extends Migration
 
         // الربط بين الموديل والأدوار
         Schema::create($tableNames['model_has_roles'], static function (Blueprint $table) use ($tableNames, $columnNames, $pivotRole, $teams) {
-            $table->unsignedBigInteger($pivotRole);
+             // 26 / char  بنحط  unsignedBigInteger بدل 
+            $table->Char($pivotRole,26);
             $table->string('model_type', 125);
             $table->unsignedBigInteger($columnNames['model_morph_key']);
             $table->index([$columnNames['model_morph_key'], 'model_type'], 'model_has_roles_model_id_model_type_index');

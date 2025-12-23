@@ -42,6 +42,6 @@ class EmailVerificationController extends Controller
 
         ]);
 
-        return ' دنن يباشااا';
+        return view('auth.msgS');
     }
 }

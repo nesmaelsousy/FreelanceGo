@@ -1,6 +1,6 @@
 @extends('admin.dashboard')
 @section('content')
-    <div class="row">
+    <div class="row container mb-5">
         <div class="col-12">
             <div class="card radius-10 w-100">
                 <div class="card-header bg-transparent">
@@ -9,285 +9,146 @@
                 {{-- {{ dd($permission) }} --}}
                 <div class="card-body">
                     <div class="row g-3">
-                        <form action="{{ route('admin.role.create') }}" class="form_add" id="form_add"
-                            enctype="multipart/form-data" method="POST">
+                        <form action="{{ route('admin.role.store') }}" class="form_add" id="form_add" method="POST">
+                            @csrf
                             <div class="mb-2 form-group">
                                 <label class="form-label">اسم الدور</label>
                                 <input placeholder="أدخل اسم الدور" name="name" class="form-control" type="text">
                                 <div class="invalid-feedback"></div>
                             </div>
-
                             <div class="mb-2 form-group">
-                                <h6 style="display:inline-block">الصلاحيات و الأذونات</h6>
-                                <div class="mt-3">
-                                    @foreach ($permissions as $guard => $perms)
-                                        <h6 style="color: #e82424;">{{ __($guard) }}</h6>
+                                <label class="form-label">اسم المستحق</label>
+                                <select class="form-select w-auto" name="guard" id="filterGuard">
+                                    {{--  تحديد نوع المستحق  --}}
+                                    <option value="selected" selected>حدد المستحق </option>
+                                    @foreach ($guards as $key => $value)
+                                        <option value="{{ $value }}" {{ old('guard') == $value ? 'selected' : '' }}>
+                                            {{ $key }}</option>
+                                    @endforeach
+                                </select>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            @if (empty($permissions))
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    لا توجد صلاحيات متاحة. قم بإضافة صلاحيات أولاً.
+                                </div>
+                            @else
+                                @foreach ($permissions as $guard => $perms)
+                                    <div class="permission-group mb-4" data-guard="{{ $guard }}">
+                                        <h6 class="border-bottom pb-2">
+                                            <i class="fas fa-shield-alt"></i>
+                                            صلاحيات {{ $guard }}
+                                        </h6>
+
                                         @foreach ($perms as $perm)
-                                            <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" name="permissions[]"
-                                                    value="{{ $perm->id }}" id="perm-{{ $perm->id }}">
-                                                <label class="form-check-label" for="perm-1">{{ $perm->description }}</label>
-
-
+                                            <div class="form-check mb-2">
+                                                <input class="form-check-input permission-checkbox" type="checkbox"
+                                                    name="permissions[]" value="{{ $perm->id }}"
+                                                    id="perm_{{ $perm->id }}" data-guard="{{ $perm->guard_name }}"
+                                                    {{ in_array($perm->id, old('permissions', [])) ? 'checked' : '' }}>
+                                                <label class="form-check-label" for="perm_{{ $perm->id }}">
+                                                    <strong>{{ $perm->name }}</strong>
+                                                    @if ($perm->description)
+                                                        <br>
+                                                        <small class="text-muted">{{ $perm->description }}</small>
+                                                    @endif
+                                                </label>
                                             </div>
                                         @endforeach
-                                </div>
-                                    @endforeach
-                    </div>
+                                    </div>
+                                @endforeach
+                            @endif
 
-                    <div class="my-3 d-flex gap-2">
-                        <button type="submit" id="create_btn" style="background-color: #7212df"
-                            class="btn text-white col-6">إنشاء دور جديد</button>
-                        <button id="clear_btn" class="btn btn-secondary col-6" type="button"><i
-                                class="bi bi-arrow-clockwise"></i> إعادة تعيين</button>
-                    </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-    </div>
 
-    <!-- DataTable -->
-    <div class="row">
-        <div class="col-12 col-lg-12 col-xl-12 d-flex">
-            <div class="card radius-10 w-100">
-                <div class="card-header bg-transparent">
-                    <div class="row g-3 align-items-center">
-                        <div class="col">
-                            <h5 class="mb-0">قائمة الأدوار</h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table id="datatable" class="table align-middle mb-0">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>#</th>
-                                    <th>اسم الدور</th>
-                                    <th>مستحق الصلاحية</th>
-                                    <th>الصلاحيات والأذونات</th>
-                                    <th>الإجراءات</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>1</td>
-                                    <td>مدير النظام</td>
-                                    <td><span class="badge bg-primary">admin</span></td>
-                                    <td>
-                                        <div class="product">
-                                            <div class="description-box">جميع الصلاحيات</div>
-                                            <div class="scroll-box">
-                                                <ul class="list-unstyled permissions-list">
-                                                    <li>إدارة المستخدمين</li>
-                                                    <li>إدارة الأدوار</li>
-                                                    <li>إدارة المنتجات</li>
-                                                    <li>إدارة الطلبات</li>
-                                                    <li>إدارة التقارير</li>
-                                                    <li>إدارة الإعدادات</li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex gap-3 action-links">
-                                            <a class="text-warning edit-btn" data-bs-toggle="modal"
-                                                data-bs-target="#editModal">
-                                                <i class="bi bi-pencil-fill"></i> تعديل
-                                            </a>
-                                            <a class="text-danger delete-btn">
-                                                <i class="bi bi-trash-fill"></i> حذف
-                                            </a>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>مشرف</td>
-                                    <td><span class="badge bg-success">moderator</span></td>
-                                    <td>
-                                        <div class="product">
-                                            <div class="description-box">إدارة المستخدمين، إدارة المنتجات</div>
-                                            <div class="scroll-box">
-                                                <ul class="list-unstyled permissions-list">
-                                                    <li>إدارة المستخدمين</li>
-                                                    <li>إدارة المنتجات</li>
-                                                    <li>عرض التقارير</li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex gap-3 action-links">
-                                            <a class="text-warning edit-btn" data-bs-toggle="modal"
-                                                data-bs-target="#editModal">
-                                                <i class="bi bi-pencil-fill"></i> تعديل
-                                            </a>
-                                            <a class="text-danger delete-btn">
-                                                <i class="bi bi-trash-fill"></i> حذف
-                                            </a>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td>مستخدم</td>
-                                    <td><span class="badge bg-info">user</span></td>
-                                    <td>
-                                        <div class="product">
-                                            <div class="description-box">الوصول للواجهة العامة</div>
-                                            <div class="scroll-box">
-                                                <ul class="list-unstyled permissions-list">
-                                                    <li>عرض المنتجات</li>
-                                                    <li>إنشاء طلبات</li>
-                                                    <li>التقييم والتعليق</li>
-                                                    <li>الوصول للملف الشخصي</li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="d-flex gap-3 action-links">
-                                            <a class="text-warning edit-btn" data-bs-toggle="modal"
-                                                data-bs-target="#editModal">
-                                                <i class="bi bi-pencil-fill"></i> تعديل
-                                            </a>
-                                            <a class="text-danger delete-btn">
-                                                <i class="bi bi-trash-fill"></i> حذف
-                                            </a>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Edit Role Modal -->
-    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="editModalLabel">تعديل الدور</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="edit-form">
-                        <div class="mb-3">
-                            <label for="edit-name" class="form-label">اسم الدور</label>
-                            <input type="text" class="form-control" id="edit-name" name="name"
-                                value="مدير النظام">
-                        </div>
-                        <div class="mb-3">
-                            <label for="edit-guard" class="form-label">مستحق الصلاحية</label>
-                            <select id="edit-guard" name="guard" class="form-control">
-                                <option value="admin" selected>Admin</option>
-                                <option value="user">User</option>
-                                <option value="moderator">Moderator</option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label for="edit-permissions" class="form-label">الصلاحيات</label>
-                            <div>
-                                <h6>الواجهة الإدارية</h6>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="permissions[]" value="1"
-                                        id="edit-perm-1" checked>
-                                    <label class="form-check-label" for="edit-perm-1">إدارة المستخدمين</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="permissions[]" value="2"
-                                        id="edit-perm-2" checked>
-                                    <label class="form-check-label" for="edit-perm-2">إدارة الأدوار</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="permissions[]" value="3"
-                                        id="edit-perm-3" checked>
-                                    <label class="form-check-label" for="edit-perm-3">إدارة المنتجات</label>
-                                </div>
-
-                                <h6 class="mt-3">الواجهة العامة</h6>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="permissions[]" value="7"
-                                        id="edit-perm-7" checked>
-                                    <label class="form-check-label" for="edit-perm-7">عرض المنتجات</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" name="permissions[]" value="8"
-                                        id="edit-perm-8" checked>
-                                    <label class="form-check-label" for="edit-perm-8">إنشاء طلبات</label>
-                                </div>
+                            <div class="my-3 d-flex gap-2">
+                                <button type="submit" id="create_btn" style="background-color: #7212df"
+                                    class="btn text-white col-6">إنشاء دور جديد</button>
+                                <button id="clear_btn" class="btn btn-secondary col-6" type="button"><i
+                                        class="bi bi-arrow-clockwise"></i> إعادة تعيين</button>
                             </div>
-                        </div>
-                        <input type="hidden" id="edit-id" name="id" value="1">
-                    </form>
+                        </form>
+                    </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-                    <button type="submit" id="edit-submit" class="btn btn-primary">تحديث</button>
+            </div>
+        </div>
+    </div> <!-- إغلاق الـ row الأول -->
+
+    <!-- الجدول خارج الـ row الأول -->
+    <div class="container-fluid me-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="p-2">الادوار والاذونات </h5>
+            </div>
+
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped  table-bordered table-hover w-100">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-center">#</th>
+                                <th>اسم الدور</th>
+                                <th>اسم الصلاحية</th>
+                                <th>مستحق الصلاحية</th>
+                                <th class="text-center">الاجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($permissions as $guards => $perms)
+                                @foreach ($perms as $perm)
+                                    <tr>
+                                        <td class="text-center">{{ $perm->id }}</td>
+                                        <td>
+                                            @if ($perm->roles->count() > 0)
+                                                @foreach ($perm->roles as $role)
+                                                    <span
+                                                        class="badge bg-primary rounded-pill me-1">{{ $role->name }}</span>
+                                                @endforeach
+                                            @else
+                                                <span class="text-muted">لا توجد أدوار</span>
+                                            @endif
+                                        </td>
+                                        <td>{{ $perm->name }}</td>
+                                        <td>
+                                            <span class="badge bg-success rounded-pill">{{ $perm->guard_name }}</span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex justify-content-center gap-2">
+                                                <a href="#" class="btn btn-sm btn-outline-warning">
+                                                    <i class="bi bi-pencil-fill me-1"></i> تعديل
+                                                </a>
+                                                <form action="#" method="POST" style="display: inline-block">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash-fill me-1"></i> حذف
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @endforeach
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </div>
-    </div>
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+@endsection
+@section('js')
     <script>
-        $(document).ready(function() {
-            // Initialize DataTable
-            $('#datatable').DataTable({
-                language: {
-                    url: "//cdn.datatables.net/plug-ins/1.13.4/i18n/ar.json"
-                },
-                pageLength: 10,
-                ordering: true
+        document.querySelector('#clear_btn').onclick = function(e) {
+            e.preventDefault();
+            document.querySelectorAll('#form_add input').forEach(input => {
+                input.value = '';
             });
-
-            // Edit button click handler
-            $(document).on('click', '.edit-btn', function() {
-                // In a real application, we would load the data via AJAX
-                // For this demo, we're using static data
-                $('#edit-id').val('1');
-                $('#edit-name').val('مدير النظام');
-                $('#edit-guard').val('admin');
-
-                // Check all permissions for admin role
-                $('#edit-form input[type="checkbox"]').prop('checked', true);
+            document.querySelectorAll('#form_add select').forEach(select => {
+                select.value = 'selected';
             });
-
-            // Edit form submission
-            $('#edit-submit').on('click', function() {
-                // In a real application, we would submit the form via AJAX
-                alert('تم تحديث الدور بنجاح!');
-                $('#editModal').modal('hide');
+            document.querySelectorAll('.form_add input[type="checkbox"], .form_add input[type="radio"]').forEach(el => {
+                el.checked = false;
             });
-
-            // Delete button click handler
-            $(document).on('click', '.delete-btn', function() {
-                if (confirm('هل أنت متأكد من حذف هذا الدور؟')) {
-                    // In a real application, we would send a delete request via AJAX
-                    alert('تم حذف الدور بنجاح!');
-                }
-            });
-
-            // Form submission handler
-            $('#form_add').on('submit', function(e) {
-                e.preventDefault();
-                alert('تم إنشاء الدور بنجاح!');
-            });
-
-            // Clear form handler
-            $('#clear_btn').on('click', function() {
-                $('#form_add')[0].reset();
-            });
-        });
+        }
     </script>
 @endsection

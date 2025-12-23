@@ -8,8 +8,9 @@
             </h5>
 
         </div>
-        <form action="" method="PUT" id="permissionForm">
+        <form action="{{ route('admin.permission.update',$permission->id) }}" method="POST" id="permissionForm">
             @csrf
+            @method('PUT')
             @include('admin.permission.form')
                 <button type="submit" class="btn text-white"
                     style="background-color: #7212df; border-radius: 8px; padding: 0.6rem 1.5rem;">
