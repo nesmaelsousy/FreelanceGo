@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('notifications', function (Blueprint $table) {
             // id  , title  , type , notifiable ,data , read_at
-            $table->ulid()->primary();
+            $table->ulid('id')->primary();
             $table->string('title');
             $table->morphs('notifiable');
             $table->text('data');

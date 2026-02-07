@@ -1,6 +1,5 @@
 @extends('auth.include.guest',['title'=>'تسجيل الدخول '])
 @section('content')
-
   @if ($errors->any())
         <div class="alert alert-danger" role="alert">
                 <ul class="list-unstyled">

@@ -44,12 +44,11 @@ class AppServiceProvider extends ServiceProvider
             string $guard,
             array $options = []
         ) {
-            Route::prefix($prefix)->controller(LoginController::class)
+        Route::prefix($prefix)->controller(LoginController::class)
                 ->name($name . '.')->group(function () use ($guard, $options) {
                     Route::middleware('guest:' . $guard)->group(function () use ($guard, $options) {
                         Route::get('login', 'index')->name('login')->defaults('guard', $guard);
                         Route::post('login', 'login')->name('login.submit')->defaults('guard', $guard);
-
                         if (!isset($options['register']) || $options['register'] !== false) {
                             Route::get('register', 'indexRegister')->name('register')->defaults('guard', $guard);
                             Route::post('register', 'register')->name('register.submit')->defaults('guard', $guard);
@@ -65,15 +64,15 @@ class AppServiceProvider extends ServiceProvider
                             ->defaults('guard', $guard);
                         Route::get('confirmation', 'indexConfirmation')->name('confirmation');
                     });
-                    Route::middleware(['authCheck:' . $guard, 'verified.guard:' . $guard])->group(function () use ($guard) {
-                        Route::get('dashboard', [LoginController::class, 'dashboard'])->name('dashboard')
-                            ->defaults('guard', $guard);
+                    Route::middleware(['AuthGuard:' . $guard, 'verification:' . $guard])->group(function () use ($guard) {
                         Route::post('logout', [LogoutController::class, 'logout'])->name('logout')->defaults('guard', $guard);
                         Route::get('msg', [LoginController::class, 'message'])->name('messageEmail');
                     });
                 });
         });
 
+    
+   
 
         Route::macro('profileGuard', function (
             string $prefix,
@@ -82,11 +81,11 @@ class AppServiceProvider extends ServiceProvider
 
         ) {
 
-            Route::prefix($prefix)->name($name . '.')->controller(WebUserController::class)->middleware(['verified.guard:' . $guard, 'authCheck:' . $guard])->group(function () use ($guard) {
+            Route::prefix($prefix)->name($name . '.')->middleware(['AuthGuard:'.$guard, 'verification:'.$guard])->controller(WebUserController::class)->group(function () use ($guard) {
                 Route::put('update/{id}', 'updateProfile')->name('profile.update')
                     ->defaults('guard', $guard);
             });
-            Route::resource('projects', ProjectController::class);
         });
     }
-}
+
+};

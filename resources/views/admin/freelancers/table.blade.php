@@ -22,8 +22,14 @@
 
                     {{-- {{ dd($freelancer->id_img ) }}   --}}
                     <div class="d-flex align-items-center gap-3 cursor-pointer">
-                        <img src="{{ asset(optional($freelancer->image)->url ?? 'admin_assets_rtl/images/avatars/avatar-removebg-preview.png') }}"
-                            class="rounded-circle" width="44" height="44" alt="">
+                        @if ($freelancer->image)
+                            <img src="{{ asset('storage/' . $freelancer->image->url) }}" class="rounded-circle"
+                                width="44" height="44" alt="">
+                        @else
+                            <img src="{{ asset('admin_assets_rtl/images/avatars/avatar-removebg-preview.png') }}"
+                                class="rounded-circle" width="44" height="44" alt="">
+                        @endif
+
                         <div class="">
                             <p class="mb-0"> {{ $freelancer->fullname }}</p>
                         </div>

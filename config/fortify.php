@@ -142,11 +142,11 @@ return [
     | these features or you can even remove all of these if you need to.
     |
     */
-       // شو انا هعمل
+    // شو انا هعمل
     'features' => [
         Features::registration(),
         Features::resetPasswords(),
-        // Features::emailVerification(),
+        Features::emailVerification(),
         Features::updateProfileInformation(),
         Features::updatePasswords(),
         Features::twoFactorAuthentication([    //صفحة معينة بدي اسجل عليها دخول 

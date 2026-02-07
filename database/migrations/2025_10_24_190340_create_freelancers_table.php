@@ -24,8 +24,8 @@ return new class extends Migration
             $table->enum('experience',['0-1','1-3','3-5','5+']);
             $table->unsignedBigInteger('completed_projects')->default(0);
             $table->date('registration_date')->nullable();
-            $table->string('id_img');
-            $table->string('self_img');
+            $table->string('id_img')->nullable();
+            $table->string('self_img')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('verification_token', 100)->nullable()->unique();
             $table->boolean('is_verification_card')->default(false);

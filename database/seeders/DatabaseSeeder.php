@@ -27,34 +27,22 @@ class DatabaseSeeder extends Seeder
             'email' => 'admin@example.com',
             'password' => Hash::make('123456789')
         ]);
+        //User::factory(10)->create();
+
+
         User::factory()->create([
-           
-
-
-
-
-
-
-
-
-
-
-
-            
+            'fullname' => 'User One',
+            'username' => 'User5235',
+            'email' => 'user@example.com',
+            'password' => Hash::make('password'),
+            'bio' => 'Lorem ipsum dolor sit amet.',
+            'phone' => '0599602285.',
+            'country' => 'gaza.',
+            'id_img' => 'user1-id.jpg',
+            'self_img' => 'user1-self.jpg',
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
-        
-        // User::factory(10)->create();
-
-        // User::factory()->create([
-        //     'name' => 'User One',
-        //     'email' => 'user@example.com',
-        //     'password' => Hash::make('password'),
-        //     'bio' => 'Lorem ipsum dolor sit amet.',
-        //     'id_img' => 'user1-id.jpg',
-        //     'self_img' => 'user1-self.jpg',
-        //     'created_at' => now(),
-        //     'updated_at' => now(),
-        // ]);
         // Admin::factory()->create([
         //     'name' => 'Test admin',
         //     'email' => 'admin@example.com',

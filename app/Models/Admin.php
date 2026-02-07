@@ -9,6 +9,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Http\Request;
 
 class Admin extends Authenticatable
 {
@@ -23,4 +24,15 @@ class Admin extends Authenticatable
       {
             $this->notify(new ForgetPassword($token,'admin'));
       }
+
+        public static function UploadImage(Request $request, $Filename)
+    {
+     
+        $file = $request->file('avatar');    //uploudedFile object 
+        //rename image 
+      //  $name = $file->getClientOriginalName() . '_' . rand() . '_' . time();
+        // store('name file','disk')  , storeAs('name file',$name,'disk')
+        $path = $file->store('uploads/'.$Filename, 'public');
+        return $path;
+    } 
 }

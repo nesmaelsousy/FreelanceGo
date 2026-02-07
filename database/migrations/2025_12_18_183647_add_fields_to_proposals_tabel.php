@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('proposals', function (Blueprint $table) {
         $table->string('count_edit');
-        $table->string('fils_proposal');
+        $table->string('fils_proposal')->nullable();
         });
     }
 

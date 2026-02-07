@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 
@@ -18,6 +19,11 @@ class Project extends Model
     
     function proposals(){
      return $this->hasMany(proposal::class);
+    }
+    public function scopeFiltterSearch(Builder $query, $filters){
+      $query->when($filters['title']?? false , function($query , $title){
+        $query->where('title','like',"%{$title}%");
+      });
     }
 
 }

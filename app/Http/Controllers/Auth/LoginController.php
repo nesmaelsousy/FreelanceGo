@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use League\CommonMark\Node\Query;
+use Symfony\Component\Mime\Message;
 
 class LoginController extends Controller
 {
@@ -40,56 +41,32 @@ class LoginController extends Controller
      */
     public function login(Request $request)
     {
-        //dd(1);
-        // dd($request->all());
         $guard = $request->route('guard');
-        // dd($guard);
+        //dd($guard);
         $table = config("auth.guards.$guard.provider");
-        //dd($table);
-        $data = $request->validate([
+        $request->validate([
             //exists:{$table},email -> الايميل اللي ادخله موجود فعلا في تيبل الجارد و داخل كولوم الايميل
             'email' => "required|email|exists:{$table},email",
             'password' => "required|string"
         ]);
-
+        $data = $request->only('email', 'password');
         //   بتعمل شغلتين attempt  دالة
         //1 - تفحص الداتا 
         //2- filled بتطول الجلسة شوي 
-        // if (Auth::guard($guard)->validate($data)) {
-        //     $user = \App\Models\User::where('email', $data['email'])->first();
-
-        //     dd([
-        //         'message' => 'Validate works but attempt fails',
-        //         'guard' => $guard,
-        //         'email' => $data['email'],
-        //         'password_input' => $data['password'],
-        //         'user_id' => $user->id,
-        //         'stored_password_hash' => $user->password,
-        //         'hash_check_manual' => \Hash::check($data['password'], $user->password),
-        //         'bcrypt_check' => password_verify($data['password'], $user->password),
-        //         'attempt_without_remember' => Auth::guard($guard)->attempt([
-        //             'email' => $data['email'],
-        //             'password' => $data['password']
-        //         ], false), // بدون remember
-        //     ]);
-        // }
-        //dd(2);
+       
         try {
+       
 
-            if (Auth::guard($guard)->attempt($data, $request->filled('remember'))) {
-                // dd(Auth::guard($guard)->user());
-                //session(['current_guard' => $guard]);
-                // تابع للـ dashboard
-                //dd(3);
-                $request->session()->regenerate();
-                return redirect()->route($guard . '.dashboard');
+            if (Auth::guard($guard)->attempt($data, $request->filled('remember'))) { 
+                return redirect()->route($guard.'.dashboard');
             } else {
                 return back()->withErrors([
                     'email' => 'بيانات الدخول غير صحيحة'
                 ]);
             }
         } catch (Exception $e) {
-            return back()->withErrors(['email' => ' يوجد خطأ غير متوقع في عملية تسجيل الدخول ']);
+            return back()->withErrors(['error' => 
+            ' يوجد خطأ غير متوقع في عملية تسجيل الدخول '. $e->getMessage()]);
         }
     }
 
@@ -190,8 +167,8 @@ class LoginController extends Controller
     {
         $guard = $request->route('guard');
         $user = auth()->guard($guard)->user();
-        // dd($guard);
-        return view($guard . '.dashboard', compact('guard', 'user'));
+      
+        return view($guard .'.dashboard', compact('guard', 'user'));
     }
 
     public function indexConfirmation(Request $request)
@@ -259,7 +236,7 @@ class LoginController extends Controller
         return match ($guard) {
             'admin' => 'admins',
             'freelancer' => 'freelancers',
-            default => 'users'
+            'web' => 'users'
         };
     }
 }

@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->ulid('id')->primary();
+            
             $table->string('fullname');
             $table->string('username')->unique();
             $table->string('email')->unique();
@@ -21,8 +22,8 @@ return new class extends Migration
             $table->text('bio');
             $table->string('phone')->nullable();
             $table->string('country')->nullable();
-            $table->string('id_img');
-            $table->string('self_img');
+            $table->string('id_img')->nullable();
+            $table->string('self_img')->nullable();
             $table->string('verification_token',100)->nullable()->unique();
             $table->timestamp('verification_token_send_at')->nullable();
             $table->rememberToken();

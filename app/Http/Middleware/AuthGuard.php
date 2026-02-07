@@ -3,25 +3,23 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class CheckGuardMiddleware
+class AuthGuard
 {
     /**
      * Handle an incoming request.
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next,  $guard): Response
+    public function handle(Request $request, Closure $next, $guard = 'web'): Response
     {
-        dd(Auth::check());
-        if (!Auth::guard($guard)->check()) {
 
-            //dd(Auth::guard($guard)->check());
-            //dd(1);
-            return redirect()->route($guard . '.login');
+        if (!Auth::guard($guard)->check()) {
+       //     dd($guard);
+            return redirect()->route("$guard.login")->with("error", "You are not authorized to access this page");
         }
         return $next($request);
     }

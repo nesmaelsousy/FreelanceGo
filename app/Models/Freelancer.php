@@ -6,6 +6,7 @@ use App\Notifications\ForgetPassword;
 use Illuminate\Notifications\Notifiable;
 use Pest\Support\Arr;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Freelancer extends Authenticatable
 {
-      use HasFactory, Notifiable, HasUlids;
+      use HasFactory, Notifiable, HasUlids , SoftDeletes;
 
       protected $guarded = [];
       protected  $experience = [
